@@ -21,6 +21,8 @@ let currentUri = null;
 let pollTimer = null;
 let maskTimer = null;
 let lastState = { playing: false, paused: false };
+let lastCommandAt = 0;
+let pollMismatch = 0;
 
 export function onPlayerEvent(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function emit(type, data = {}) { listeners.forEach(fn => fn({ type, ...data })); }
@@ -101,6 +103,11 @@ function startPolling(deviceId) {
       const s = await sp.getPlayback();
       if (!s) { emit('state', { playing: false }); return; }
       if (s.device?.id && s.device.id !== deviceId) { emit('device_switched', { name: s.device.name }); }
+      // Spotify Connect reports state with a delay: ignore polls right after our own
+      // play/pause and only accept a change when two polls in a row agree.
+      if (Date.now() - lastCommandAt < 4000) return;
+      if (s.is_playing !== lastState.playing && ++pollMismatch < 2) return;
+      pollMismatch = 0;
       handleState({ uri: s.item?.uri, playing: s.is_playing, position: s.progress_ms, duration: s.item?.duration_ms });
     } catch { /* transient, try again next tick */ }
   }, 5000);
@@ -127,6 +134,7 @@ let currentStart = 0;
 export async function playTrack(uri, startMs = 0) {
   currentUri = uri;
   currentStart = startMs;
+  lastCommandAt = Date.now();
   startMasking();
   const deviceId = await resolveDeviceId();
   const body = { uris: [uri], position_ms: Math.max(0, Math.round(startMs)) };
@@ -150,12 +158,16 @@ export async function playTrack(uri, startMs = 0) {
 }
 
 export async function pause() {
+  lastCommandAt = Date.now();
+  lastState = { playing: false, paused: true };
   if (getDevicePref()?.id === 'browser' && sdkPlayer) return sdkPlayer.pause();
   const id = getDevicePref()?.id;
   await sp.pause(id).catch(() => {});
 }
 
 export async function resume() {
+  lastCommandAt = Date.now();
+  lastState = { playing: true, paused: false };
   if (getDevicePref()?.id === 'browser' && sdkPlayer) return sdkPlayer.resume();
   await sp.play(getDevicePref()?.id).catch(() => {});
 }
