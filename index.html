@@ -17,6 +17,10 @@
 </head>
 <body data-state="loading">
   <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="extra-stage" id="extra-stage">
+    <video id="extra-video" playsinline preload="none"></video>
+    <button class="close-button extra-close" id="extra-close" aria-label="Sluiten">×</button>
+  </div>
   <div class="app">
     <header class="header">
       <a class="brand" href="./" aria-label="Top 2000 Disco Edition"><span class="brand-top">TOP <b>2000</b><span class="brand-star" aria-hidden="true">✳</span></span><span class="brand-bottom">DISCO EDITION</span></a>
@@ -125,6 +129,8 @@
           <button type="button" class="chip" id="sound-preview">LUISTER</button>
         </div>
         <p class="hint"></p>
+        <label class="switch"><input type="checkbox" id="extra-toggle"><span class="switch-track"></span><span>Disco-extra</span></label>
+        <p class="hint">Een kleine verrassing.</p>
         <label class="switch"><input type="checkbox" id="intro-toggle"><span class="switch-track"></span><span>Start na het intro</span></label>
         <p class="hint">Begint zo'n 12% in het nummer (30 seconden bij een gemiddeld nummer).</p>
       </div>

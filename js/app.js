@@ -5,6 +5,7 @@ import * as player from './player.js';
 import { render, renderPlaylists, renderSettings } from './ui.js';
 import * as timer from './timer.js';
 import * as sounds from './sounds.js';
+import * as extra from './extra.js';
 
 const $ = id => document.getElementById(id);
 let playlistFilter = '';
@@ -126,6 +127,11 @@ soundSelect.addEventListener('change', e => { sounds.setSound(e.target.value); s
 $('sound-preview').addEventListener('click', () => sounds.preview(soundSelect.value));
 // Audio may only start after a user gesture.
 ['click', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, sounds.unlock, { passive: true }));
+$('extra-toggle').checked = extra.isEnabled();
+$('extra-toggle').addEventListener('change', e => extra.setEnabled(e.target.checked, game.getState().round));
+$('extra-close').addEventListener('click', () => extra.hideVideo());
+$('extra-stage').addEventListener('click', e => { if (e.target.id === 'extra-stage') extra.hideVideo(); });
+extra.preload();
 $('intro-toggle').checked = game.isIntroSkip();
 $('intro-toggle').addEventListener('change', e => game.setIntroSkip(e.target.checked));
 let timerRound = null;

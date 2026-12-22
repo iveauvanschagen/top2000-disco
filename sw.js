@@ -1,12 +1,12 @@
 // Service worker: network first, cache only as offline fallback.
 // Bump VERSION with every release.
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const CACHE = `t2d-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'beheer.html', 'styles.css', 'manifest.webmanifest', 'icon.svg',
   'js/app.js', 'js/auth.js', 'js/beheer.js', 'js/config.js', 'js/game.js', 'js/player.js',
   'js/playlist.js', 'js/shuffle.js', 'js/songs.js', 'js/spotify-api.js', 'js/storage.js',
-  'js/sounds.js', 'js/timer.js', 'js/ui.js', 'js/years.js', 'data/top2000-2025.json', 'data/songs.json'
+  'js/extra.js', 'js/sounds.js', 'js/timer.js', 'js/ui.js', 'js/years.js', 'data/top2000-2025.json', 'data/songs.json'
 ];
 
 // Cache files one by one: a single missing file must never block an update.
@@ -33,6 +33,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('.mp4')) return;   // media streams with range requests: leave to the browser
   e.respondWith((async () => {
     try {
       const res = await fetch(req, { cache: 'no-cache' });

@@ -18,6 +18,7 @@ Runs as a static site on GitHub Pages. There is no backend and no build step.
 - 30-second timer while a song plays: follows pause, turns pink for the last 5 seconds, shows TIJD! at 0; setting *Muziek stopt bij 0* also pauses the music
 - Setting *Start na het intro*: starts each song about 12% in (30 s for a typical 4-minute song; min 15 s, max 60 s, always at least a minute of music left)
 - Sound at 0 (setting with preview): countdown ticks at 5 to 1 and a beep at 0 (default), game-show buzzer, gong, airhorn, record scratch or none; synthesised with Web Audio, no audio files
+- Disco-extra (setting): a small surprise for the party
 - Keyboard shortcuts: Space = pause, Right arrow = next song, Enter = reveal, F = fullscreen
 - Next song is only available when nothing is playing (at the start, when paused, after the reveal or when the list is done)
 - Fullscreen button in the header; the screen stays awake during the game (Wake Lock)
@@ -90,6 +91,8 @@ js/years.js           list matching and year rules
 js/shuffle.js         random order without repeats
 js/game.js            state machine
 js/timer.js           30-second countdown
+js/extra.js           Disco-extra
+media/                media for Disco-extra
 js/sounds.js          timer sounds (Web Audio)
 js/ui.js, js/app.js   rendering and wiring
 js/beheer.js          metadata page

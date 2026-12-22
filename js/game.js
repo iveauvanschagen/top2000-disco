@@ -5,6 +5,7 @@ import * as playlistMod from './playlist.js';
 import * as songs from './songs.js';
 import * as shuffle from './shuffle.js';
 import * as player from './player.js';
+import * as extra from './extra.js';
 import { DEFAULT_PLAYLIST_ID } from './config.js';
 import { load, save } from './storage.js';
 
@@ -61,6 +62,7 @@ function fail(err) {
 
 player.onPlayerEvent(e => {
   if (e.type === 'state') {
+    if (state.song?.special) return;   // Spotify is paused during the intermezzo
     if (state.name === 'playing' || state.name === 'revealed') set({ playing: e.playing });
   } else if (e.type === 'premium_required') notify(MESSAGES.premium_required);
   else if (e.type === 'autoplay_blocked') notify(MESSAGES.autoplay_blocked);
@@ -138,6 +140,8 @@ export async function next() {
   if (state.name === 'playing' && state.playing) return;   // pause or reveal first
   if (!player.getDevicePref()) return notify(MESSAGES.no_device, 'info');
   clearNotice();
+  extra.hideVideo();
+  if (extra.isDue(session.round + 1)) return playIntermezzo();
   const id = shuffle.nextId(session);
   shuffle.saveSession(state.playlist.id, session);
   if (!id) {
@@ -156,13 +160,35 @@ export async function next() {
   }
 }
 
+// The surprise: the clip's audio instead of a Spotify song, the video at the reveal.
+function playIntermezzo() {
+  extra.markDone();
+  const audio = extra.playAudio();          // first, while still inside the click
+  player.pause().catch(() => {});
+  player.stop();
+  session.round += 1;
+  shuffle.saveSession(state.playlist.id, session);
+  set({ name: 'playing', busy: false, song: extra.SONG, round: session.round, remaining: shuffle.remaining(session), playing: true });
+  audio.catch(() => set({ playing: false }));
+}
+
+extra.onFinished(() => {
+  if (state.song?.special) set({ playing: false });
+});
+
 export function reveal() {
   if (state.name !== 'playing' || !state.song) return;
   set({ name: 'revealed' });
+  if (state.song.special) { extra.showVideo(); set({ playing: true }); }
 }
 
 export async function togglePause() {
   if (!state.song) return;
+  if (state.song.special) {
+    if (state.playing) { extra.pause(); set({ playing: false }); }
+    else { extra.resume().catch(() => {}); set({ playing: true }); }
+    return;
+  }
   try {
     if (state.playing) { await player.pause(); set({ playing: false }); }
     else { await player.resume(); set({ playing: true }); }
@@ -178,8 +204,10 @@ export function newSession() {
   if (!state.playlist) return;
   player.pause().catch(() => {});
   player.stop();
+  extra.hideVideo();
   session = shuffle.newSession([...catalog.keys()]);
   shuffle.saveSession(state.playlist.id, session);
+  extra.rearm(0);
   set({ name: 'ready', song: null, playing: false, round: 0, remaining: shuffle.remaining(session), notice: null });
 }
 
