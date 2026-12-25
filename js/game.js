@@ -81,7 +81,7 @@ export async function start() {
 }
 
 export async function showPlaylists() {
-  set({ name: 'loading', busy: true, loadProgress: 'Playlists ophalen...' });
+  set({ name: 'loading', busy: true, loadPhase: 'playlists', loadCount: 0, loadTotal: 0, loadProgress: 'Playlists ophalen' });
   try {
     const playlists = await playlistMod.listUsablePlaylists();
     set({ name: 'playlist', busy: false, playlists, loadProgress: null });
@@ -92,13 +92,15 @@ export async function showPlaylists() {
 }
 
 export async function openPlaylist(id, { force = false } = {}) {
-  set({ name: 'loading', busy: true, loadProgress: 'Nummers laden...', notice: null });
+  set({ name: 'loading', busy: true, loadPhase: 'tracks', loadCount: 0, loadTotal: 0, loadProgress: 'Platen uit de kast halen', notice: null });
   try {
     const [{ playlist, tracks }, sources] = await Promise.all([
-      playlistMod.loadTracks(id, { force, onProgress: (n, total) => set({ loadProgress: `Nummers laden... ${n} van ${total}` }) }),
+      playlistMod.loadTracks(id, { force, onProgress: (n, total) => set({ loadCount: n, loadTotal: total, loadProgress: 'Platen uit de kast halen' }) }),
       songs.loadSources()
     ]);
     playlistMod.setSelectedPlaylist(playlist);
+    set({ loadPhase: 'years', loadCount: tracks.length, loadTotal: tracks.length, loadProgress: playlist.name || 'Jaartallen koppelen' });
+    await new Promise(r => setTimeout(r, 450)); // let the finish animation land
     const built = songs.buildCatalog(tracks, sources, songs.getLocalMeta(id));
     catalog = built.catalog;
     session = shuffle.loadSession(id, [...catalog.keys()]);

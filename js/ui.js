@@ -19,6 +19,44 @@ const HERO = {
   exhausted: ['ALLE HITS.', 'GEHAD.']
 };
 
+// Loading screen: phase title, counting record label and a progress bar.
+const LOAD_TITLES = {
+  playlists: ['PLAYLISTS', 'ZOEKEN.'],
+  tracks: ['PLATEN', 'STAPELEN.'],
+  years: ['JAARTALLEN', 'KOPPELEN.']
+};
+let shownCount = 0;
+let countTarget = 0;
+let countFrame = 0;
+function tickCount() {
+  shownCount += Math.max(1, Math.ceil((countTarget - shownCount) / 6));
+  if (shownCount >= countTarget) shownCount = countTarget;
+  $('loading-count').textContent = shownCount;
+  countFrame = shownCount < countTarget ? requestAnimationFrame(tickCount) : 0;
+}
+function renderLoading(s) {
+  const [a, b] = LOAD_TITLES[s.loadPhase] || ['EVEN', 'OPWARMEN.'];
+  const title = $('loading-title');
+  if (title.dataset.phase !== (s.loadPhase || '')) {
+    title.dataset.phase = s.loadPhase || '';
+    title.replaceChildren(document.createTextNode(`${a} `), el('span', 'accent', b));
+    title.classList.remove('loader-pop');
+    void title.offsetWidth;
+    title.classList.add('loader-pop');
+  }
+  const count = s.loadCount || 0;
+  const total = s.loadTotal || 0;
+  if (count < shownCount) shownCount = 0;
+  countTarget = count;
+  if (!countFrame) countFrame = requestAnimationFrame(tickCount);
+  $('loading-unit').textContent = total ? `VAN ${total}` : 'PLATEN';
+  const wrap = $('loading-bar-wrap');
+  wrap.classList.toggle('indeterminate', !total);
+  $('loading-bar').style.width = total ? `${Math.min(100, Math.round((count / total) * 100))}%` : '';
+  document.body.classList.toggle('load-done', Boolean(total) && count >= total);
+  $('loading-text').textContent = s.loadProgress || 'Even geduld';
+}
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -74,7 +112,7 @@ export function render(s) {
     $('notice').dataset.kind = s.notice.kind;
     $('notice-text').textContent = s.notice.text;
   }
-  if (s.name === 'loading') $('loading-text').textContent = s.loadProgress || 'Even geduld...';
+  if (s.name === 'loading') renderLoading(s);
   if (screenId !== 'screen-game') return;
 
   // Hero / answer

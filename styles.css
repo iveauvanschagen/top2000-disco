@@ -343,3 +343,26 @@ html, body { overflow-x: hidden; }
 .extra-show .extra-stage{opacity:1;pointer-events:auto}
 .extra-show .extra-stage video{transform:none}
 .extra-close{position:absolute;top:16px;right:16px;color:var(--ink);background:#00000066;border-radius:50%}
+
+/* Loading screen (1.8.0) */
+.loader{align-items:center;text-align:center}
+.loader .panel-title{font-size:clamp(54px,7vw,104px)}
+.loader-pop{animation:rise .45s cubic-bezier(.2,.9,.3,1.2)}
+.loader-scene{position:relative;width:min(300px,62vw);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.loader-scene:before{content:'';position:absolute;inset:4%;border-radius:50%;background:#a332a3;filter:blur(60px);opacity:.3;z-index:-1;animation:glowpulse 2.4s ease-in-out infinite}
+.loader-vinyl{position:absolute;width:100%;animation:spin 2.2s linear infinite!important;animation-play-state:running!important}
+.loader-orbit{width:118%;animation:orbit 9s linear infinite}
+.loader-label{position:relative;z-index:2;width:42%;aspect-ratio:1;border-radius:50%;background:var(--pink);color:#251126;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:5px solid #ef87c03b;box-shadow:0 0 0 10px #0004}
+.loader-label strong{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:.9;font-variant-numeric:tabular-nums;min-width:3ch}
+.loader-label span{font-size:9px;font-weight:700;letter-spacing:1.6px}
+.loader-spark-one{top:2%;right:4%;font-size:48px;color:var(--cyan);animation:twinkle 1.6s ease-in-out infinite}
+.loader-spark-two{left:0;bottom:8%;font-size:44px;color:var(--pink);animation:twinkle 2.1s ease-in-out infinite reverse}
+.loader-bar{width:min(420px,80%);height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;position:relative}
+.loader-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 18px #ff60b988;transition:width .35s ease-out}
+.loader-bar.indeterminate i{width:35%!important;animation:loadsweep 1.1s ease-in-out infinite alternate}
+.loader-text{margin:0;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.load-done .loader-label{animation:labelpop .5s ease-out}
+.load-done .loader-text{color:var(--cyan)}
+@keyframes loadsweep{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+@keyframes labelpop{40%{transform:scale(1.12);box-shadow:0 0 0 10px #0004,0 0 50px var(--pink)}}
+@media (prefers-reduced-motion:reduce){.loader-vinyl,.loader-orbit,.loader-spark-one,.loader-spark-two,.loader-scene:before{animation:none!important}}

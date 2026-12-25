@@ -82,10 +82,10 @@ $('rows').addEventListener('change', e => {
   m.title = song.title; m.artist = song.artist;
   if (e.target.classList.contains('year')) {
     const y = parseInt(e.target.value, 10);
-    if (y >= 1900 && y <= 2100) { m.manualYear = y; m.manualVerified = true; }
+    if (y >= 1900 && y <= 2100) { m.manualYear = y; m.manualVerified = true; m.at = Date.now(); }
     else { delete m.manualYear; delete m.manualVerified; }
   } else if (e.target.classList.contains('ok')) {
-    if (e.target.checked) { m.manualYear = song.year; m.manualVerified = true; }
+    if (e.target.checked) { m.manualYear = song.year; m.manualVerified = true; m.at = Date.now(); }
     else if (m.manualYear) { delete m.manualYear; delete m.manualVerified; }
   } else if (e.target.classList.contains('note')) {
     m.notes = e.target.value;
@@ -98,7 +98,7 @@ $('rows').addEventListener('click', e => {
   if (!btn) return;
   const id = btn.closest('tr').dataset.id;
   const song = built.catalog.get(id);
-  Object.assign(meta[id] ||= {}, { manualYear: Number(btn.dataset.year), manualVerified: true, title: song.title, artist: song.artist });
+  Object.assign(meta[id] ||= {}, { manualYear: Number(btn.dataset.year), manualVerified: true, at: Date.now(), title: song.title, artist: song.artist });
   save();
   rebuild();
 });
@@ -170,7 +170,7 @@ $('import-json').onchange = async e => {
     let n = 0;
     for (const s of data.songs || []) {
       const m = meta[s.spotifyId] || (meta[s.spotifyId] = {});
-      if (s.manualYear) { m.manualYear = s.manualYear; m.manualVerified = s.manualVerified ?? true; m.title = s.title; m.artist = s.artist; n++; }
+      if (s.manualYear) { m.manualYear = s.manualYear; m.manualVerified = s.manualVerified ?? true; m.title = s.title; m.artist = s.artist; if (s.manualAt) m.at = s.manualAt; else delete m.at; n++; }
       if (s.mbYear) { m.mbYear = s.mbYear; m.mbChecked = true; }
       if (s.notes) m.notes = s.notes;
     }

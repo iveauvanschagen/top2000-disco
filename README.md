@@ -12,7 +12,7 @@ Runs as a static site on GitHub Pages. There is no backend and no build step.
 - Random order without repeats; a skipped song counts as played; the session survives a page reload
 - Playback in the browser (Web Playback SDK) on laptop/desktop, or via Spotify Connect to the Spotify app on an iPad/phone or a speaker
 - Answer stays hidden until it is revealed: fixed page title, artwork only loaded on reveal, neutral media-session metadata
-- Release years come from the official NPO Radio 2 Top 2000 list (`data/top2000-2025.json`). Songs not on the list fall back to the Spotify album year and are marked "nakijken"
+- Release years come from the official NPO Radio 2 Top 2000 list (`data/top2000-2026.json`). Songs not on the list fall back to the Spotify album year and are marked "nakijken"
 - Metadata page (`beheer.html`) to review and correct years, with export to `songs.json` and CSV
 - Dutch interface in a disco-poster design (Barlow Condensed + DM Sans, CSS-only vinyl artwork): minimal text, big Next song / Pause / Reveal answer buttons, album sleeve slides out of the record on reveal, flash and sparks, Top 2000 position shown with the answer
 - 30-second timer while a song plays: follows pause, turns pink for the last 5 seconds, shows TIJD! at 0; setting *Muziek stopt bij 0* also pauses the music
@@ -65,7 +65,7 @@ Open `http://127.0.0.1:8080/` (use 127.0.0.1, not localhost; Spotify requires a 
 
 ## Release years
 
-1. Official list: `data/top2000-2025.json` (converted from the NPO Excel file, 2000 songs). Year rule: the year of the (first) single, or the original release year when there was no single. 138 NPO years that pointed to a later release or version were corrected; the original NPO value is kept as `npoYear`. Version labels such as "(Albumversie)" are hidden on reveal.
+1. Official list: `data/top2000-2026.json` (converted from the NPO Excel file of the 2026 edition, 2000 songs). Year rule: the year of the (first) single, or the original release year when there was no single; a late reissue does not count as the single. Every year was checked against the earlier corrected list and approved by hand; where the NPO year differs, the original NPO value is kept as `npoYear`. For songs on the list this year wins over older manual corrections. Version labels such as "(Albumversie)" are hidden on reveal.
 2. Songs in your playlist that are not on the list get the Spotify album year and the status *nakijken* (Spotify years can come from reissues or compilations).
 3. Songs not on the list are marked red when the Spotify year probably belongs to a later version (new studio recording, re-recorded, remaster, anniversary, deluxe, live, greatest hits, compilation). Filter *Rood gemarkeerd* shows only those. For red songs only, *MusicBrainz (rood)* searches by title (without version noise) and artist and suggests the earliest release year; *Gebruik* confirms it. Each row also has a web search link for the original release year.
 4. Correct years in `beheer.html`. Manual corrections apply to the Spotify track and to other versions of the same song (title + artist). Corrections are stored in the browser; use *Export songs.json* and commit it to `data/songs.json` to make them permanent for every device.
@@ -79,7 +79,7 @@ index.html            game screen
 beheer.html           metadata management
 styles.css
 sw.js                 network-first service worker (bump VERSION each release)
-data/top2000-2025.json  official list with years
+data/top2000-2026.json  official list with years
 data/songs.json       exported corrections
 js/config.js          version, default playlist, data files
 js/auth.js            Spotify PKCE login and token refresh

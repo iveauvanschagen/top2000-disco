@@ -55,9 +55,17 @@
       </section>
 
       <!-- Loading -->
-      <section class="panel screen" id="screen-loading">
-        <span class="equalizer big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <p class="panel-sub" id="loading-text">Even geduld...</p>
+      <section class="panel screen loader" id="screen-loading">
+        <h1 class="panel-title" id="loading-title">EVEN <span class="accent">OPWARMEN.</span></h1>
+        <div class="loader-scene" aria-hidden="true">
+          <span class="orbit loader-orbit"></span>
+          <div class="vinyl loader-vinyl"><span class="vinyl-shine"></span><span class="spindle"></span></div>
+          <div class="loader-label"><strong id="loading-count">0</strong><span id="loading-unit">PLATEN</span></div>
+          <span class="scene-spark loader-spark-one">✦</span>
+          <span class="scene-spark loader-spark-two">✳</span>
+        </div>
+        <div class="loader-bar" id="loading-bar-wrap" aria-hidden="true"><i id="loading-bar"></i></div>
+        <p class="loader-text" id="loading-text" role="status">Even geduld</p>
       </section>
 
       <!-- Playlist selection -->

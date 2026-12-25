@@ -1,5 +1,5 @@
 // Central configuration. The Spotify Client ID is public by design (PKCE, no secret).
-export const APP_VERSION = '1.7.0';
+export const APP_VERSION = '1.8.0';
 
 // The Spotify Client ID is entered in the app itself and stored on the device,
 // so it never has to be committed to the repository.
@@ -28,5 +28,5 @@ export const STORAGE_PREFIX = 't2d.';
 
 // Official NPO Radio 2 Top 2000 list with release years (authoritative year source).
 // For a new edition: add data/top2000-<year>.json and point this to it.
-export const TOP2000_LIST_FILE = 'data/top2000-2025.json';
+export const TOP2000_LIST_FILE = 'data/top2000-2026.json';
 export const SONGS_FILE = 'data/songs.json';

@@ -15,7 +15,7 @@ async function fetchJson(url) {
 
 export async function loadSources() {
   const [list, songs] = await Promise.all([fetchJson(TOP2000_LIST_FILE), fetchJson(SONGS_FILE)]);
-  return { list: list?.entries || [], edition: list?.edition || null, songs: songs?.songs || [] };
+  return { list: list?.entries || [], edition: list?.edition || null, checked: Date.parse(list?.checked || '') || 0, songs: songs?.songs || [] };
 }
 
 export const getLocalMeta = playlistId => load(`meta.${playlistId}`, {});
@@ -27,19 +27,25 @@ export function buildCatalog(tracks, sources, localMeta = {}) {
   const exported = new Map(sources.songs.map(s => [s.spotifyId, s]));
   // Manual corrections also apply to other versions of the same song (title + artist).
   const byKey = new Map();
-  for (const s of sources.songs) if (s.manualYear) byKey.set(songKey(s.title, s.artist), s);
+  for (const s of sources.songs) if (s.manualYear) byKey.set(songKey(s.title, s.artist), { ...s, at: s.manualAt });
   for (const m of Object.values(localMeta)) if (m.manualYear && m.title) byKey.set(songKey(m.title, m.artist || ''), m);
+  // The checked list leads for songs on it: a manual year only wins when it was set after the list was checked.
+  const listChecked = sources.checked || 0;
+  const keepManual = (c, onList) => Boolean(c?.manualYear) && (!onList || (c.at || 0) > listChecked);
   const catalog = new Map();
   const stats = { total: tracks.length, verified: 0, auto: 0, 'needs-check': 0, inList: 0, suspect: 0 };
   for (const t of tracks) {
-    const ex = exported.get(t.spotifyId) || byKey.get(songKey(t.title, t.artist)) || {};
-    const local = localMeta[t.spotifyId] || {};
     const listMatch = matches.get(t.spotifyId);
+    const exRaw = exported.get(t.spotifyId);
+    const ex = (exRaw && { ...exRaw, at: exRaw.manualAt }) || byKey.get(songKey(t.title, t.artist)) || {};
+    const local = localMeta[t.spotifyId] || {};
+    const manual = keepManual(local, listMatch) ? local : keepManual(ex, listMatch) ? ex : null;
     const meta = {
       listYear: listMatch?.year || null,
-      manualYear: local.manualYear ?? ex.manualYear ?? null,
+      manualYear: manual?.manualYear ?? null,
       mbYear: local.mbYear ?? ex.mbYear ?? null,
-      manualVerified: local.manualVerified ?? ex.manualVerified ?? false,
+      manualVerified: manual?.manualVerified ?? false,
+      manualAt: manual?.at || null,
       notes: local.notes ?? ex.notes ?? ''
     };
     const r = resolveYear(t, meta);
@@ -69,7 +75,7 @@ export function toExport(catalog, playlist) {
     source: s.source,
     top2000Position: s.top2000Position,
     spotifyYear: s.spotifyYear,
-    ...(s.manualYear ? { manualYear: s.manualYear, manualVerified: s.manualVerified } : {}),
+    ...(s.manualYear ? { manualYear: s.manualYear, manualVerified: s.manualVerified, ...(s.manualAt ? { manualAt: s.manualAt } : {}) } : {}),
     ...(s.mbYear ? { mbYear: s.mbYear } : {}),
     ...(s.notes ? { notes: s.notes } : {})
   }));
