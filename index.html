@@ -16,6 +16,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-state="loading">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path class="fill" d="M12 1c.9 5.6 4.4 10 11 11-6.6 1-10.1 5.4-11 11-.9-5.6-4.4-10-11-11 6.6-1 10.1-5.4 11-11z"/></symbol>
+    <symbol id="i-sparkle-o" viewBox="0 0 24 24"><path d="M12 2.5c.8 4.9 3.8 8.6 9.5 9.5-5.7.9-8.7 4.6-9.5 9.5-.8-4.9-3.8-8.6-9.5-9.5 5.7-.9 8.7-4.6 9.5-9.5z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path class="fill" d="M5 5.5v13l10-6.5z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l12.5-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle class="fill" cx="6" cy="18" r="3"/><circle class="fill" cx="17" cy="16" r="3"/></symbol>
+  </svg>
+
   <div class="flash" id="flash" aria-hidden="true"></div>
   <div class="extra-stage" id="extra-stage">
     <video id="extra-video" playsinline preload="none"></video>
@@ -23,16 +35,16 @@
   </div>
   <div class="app">
     <header class="header">
-      <a class="brand" href="./" aria-label="Top 2000 Disco Edition"><span class="brand-top">TOP <b>2000</b><span class="brand-star" aria-hidden="true">✳</span></span><span class="brand-bottom">DISCO EDITION</span></a>
+      <a class="brand" href="./" aria-label="Top 2000 Disco Edition"><span class="brand-top">TOP <b>2000</b><span class="brand-star" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span></span><span class="brand-bottom">DISCO EDITION</span></a>
       <div class="header-right">
         <span class="connection" id="connection"><i></i><span id="connection-text">NIET VERBONDEN</span></span>
-        <button class="settings-button" id="fullscreen-button" aria-label="Volledig scherm (F)" title="Volledig scherm (F)"><span aria-hidden="true">⛶</span></button>
-        <button class="settings-button" id="settings-button" aria-label="Instellingen" aria-haspopup="dialog"><span aria-hidden="true">⚙</span></button>
+        <button class="settings-button" id="fullscreen-button" aria-label="Volledig scherm (F)" title="Volledig scherm (F)"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+        <button class="settings-button" id="settings-button" aria-label="Instellingen" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
     </header>
 
     <main>
-      <div class="notice" id="notice" hidden><span id="notice-text"></span><button id="notice-close" aria-label="Sluiten">×</button></div>
+      <div class="notice" id="notice" hidden><span id="notice-text"></span><a class="chip notice-action" id="notice-action" href="spotify://" hidden>OPEN SPOTIFY</a><button id="notice-close" aria-label="Sluiten">×</button></div>
 
       <!-- Setup: Client ID -->
       <section class="panel screen" id="screen-unconfigured" hidden>
@@ -44,14 +56,14 @@
         </ol>
         <form id="client-form" class="client-form">
           <input class="field" id="client-id" placeholder="Client ID" autocomplete="off" spellcheck="false">
-          <button class="button button-next" type="submit"><span class="button-symbol" aria-hidden="true">✳</span><span>KOPPELEN</span></button>
+          <button class="button button-next" type="submit"><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span>KOPPELEN</span></button>
         </form>
       </section>
 
       <!-- Not connected -->
       <section class="panel screen" id="screen-connect" hidden>
         <h1 class="panel-title">EERST EVEN <span class="accent">INPLUGGEN.</span></h1>
-        <button class="button button-next" id="connect-button"><span class="button-symbol" aria-hidden="true">♫</span><span>VERBIND SPOTIFY</span></button>
+        <button class="button button-next" id="connect-button"><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span>VERBIND SPOTIFY</span></button>
       </section>
 
       <!-- Loading -->
@@ -61,8 +73,8 @@
           <span class="orbit loader-orbit"></span>
           <div class="vinyl loader-vinyl"><span class="vinyl-shine"></span><span class="spindle"></span></div>
           <div class="loader-label"><strong id="loading-count">0</strong><span id="loading-unit">PLATEN</span></div>
-          <span class="scene-spark loader-spark-one">✦</span>
-          <span class="scene-spark loader-spark-two">✳</span>
+          <span class="scene-spark loader-spark-one"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+          <span class="scene-spark loader-spark-two"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
         </div>
         <div class="loader-bar" id="loading-bar-wrap" aria-hidden="true"><i id="loading-bar"></i></div>
         <p class="loader-text" id="loading-text" role="status">Even geduld</p>
@@ -83,7 +95,7 @@
           </div>
           <div class="record-scene" aria-hidden="true">
             <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <span class="scene-spark spark-one">✳</span><span class="scene-spark spark-two">✧</span>
+            <span class="scene-spark spark-one"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="scene-spark spark-two"><svg class="icon" aria-hidden="true"><use href="#i-sparkle-o"/></svg></span>
             <div class="vinyl"><div class="vinyl-shine"></div><div class="record-label"><span>TOP 2000</span><strong>DISCO<br>EDITION</strong><span>SIDE A · LET'S DANCE</span><i class="spindle"></i></div></div>
             <img class="sleeve" id="sleeve" alt="" hidden>
             <div class="timer" id="timer" hidden><span id="timer-value">30</span></div>
@@ -94,9 +106,9 @@
         <section class="console" aria-label="Spelbediening">
           <div class="playback-state"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="playback-label"></span></div>
           <div class="actions">
-            <button class="button button-next" id="next-button"><span class="button-symbol" aria-hidden="true">⏭</span><span id="next-label">VOLGENDE NUMMER</span></button>
-            <button class="button button-pause" id="pause-button" aria-label="Pauze" disabled><span class="button-symbol" id="pause-symbol" aria-hidden="true">❚❚</span></button>
-            <button class="button button-reveal" id="reveal-button" disabled><span class="button-symbol" aria-hidden="true">✳</span><span>ONTHUL ANTWOORD</span></button>
+            <button class="button button-next" id="next-button"><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span><span id="next-label">VOLGENDE NUMMER</span></button>
+            <button class="button button-pause" id="pause-button" aria-label="Pauze" disabled><span class="button-symbol" id="pause-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use id="pause-use" href="#i-pause"/></svg></span></button>
+            <button class="button button-reveal" id="reveal-button" disabled><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span>ONTHUL ANTWOORD</span></button>
           </div>
         </section>
       </section>
@@ -113,8 +125,9 @@
         <div class="device-row">
           <select id="device-select"></select>
           <button type="button" class="chip" id="device-refresh">VERNIEUW</button>
+          <a class="chip" id="open-spotify" href="spotify://">OPEN SPOTIFY</a>
         </div>
-        <p class="hint">iPad: open Spotify, speel kort iets af en druk op Vernieuw.</p>
+        <p class="hint">iPad: open Spotify, speel kort iets af, kom terug en druk op Vernieuw.</p>
       </div>
 
       <div class="settings-block">

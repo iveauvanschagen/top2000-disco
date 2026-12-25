@@ -131,6 +131,36 @@ export async function prime() {
 
 let currentStart = 0;
 
+// The Spotify app (iPad, phones) sometimes ignores position_ms on play. Once the
+// song is really playing, jump to the start point again if it started near 0:00.
+async function ensureStart(deviceId, uri, startMs) {
+  for (let i = 0; i < 4; i++) {
+    await new Promise(r => setTimeout(r, 1200));
+    if (currentUri !== uri) return;
+    try {
+      const st = await sp.getPlayback();
+      if (st?.item?.uri !== uri || !st.is_playing) continue;
+      if (st.progress_ms < startMs - 4000) {
+        lastCommandAt = Date.now();
+        await sp.seek(deviceId, startMs);
+      }
+      return;
+    } catch { /* try again */ }
+  }
+}
+
+// Heartbeat for Spotify Connect devices: checks that the chosen device is still
+// reachable and keeps it as the active device. Returns 'ok', 'asleep' or 'skip'.
+export async function checkDevice() {
+  const pref = getDevicePref();
+  if (!pref || pref.id === 'browser') return 'skip';
+  const devices = await sp.getDevices();
+  const d = devices.find(x => x.id === pref.id);
+  if (!d) return 'asleep';
+  if (!d.is_active && !lastState.playing) await sp.transfer(pref.id).catch(() => {});
+  return 'ok';
+}
+
 export async function playTrack(uri, startMs = 0) {
   currentUri = uri;
   currentStart = startMs;
@@ -152,7 +182,10 @@ export async function playTrack(uri, startMs = 0) {
     } else throw err;
   }
   sp.setRepeat(deviceId, 'off').catch(() => {});
-  if (getDevicePref()?.id !== 'browser') startPolling(deviceId);
+  if (getDevicePref()?.id !== 'browser') {
+    startPolling(deviceId);
+    if (startMs > 0) ensureStart(deviceId, uri, startMs);
+  }
   lastState = { playing: true, paused: false };
   emit('state', { playing: true });
 }

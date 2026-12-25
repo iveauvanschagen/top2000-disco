@@ -65,4 +65,5 @@ export const getPlayback = () => api('/me/player');
 export const play = (deviceId, body) => api('/me/player/play', { method: 'PUT', query: { device_id: deviceId }, body });
 export const pause = deviceId => api('/me/player/pause', { method: 'PUT', query: { device_id: deviceId } });
 export const transfer = deviceId => api('/me/player', { method: 'PUT', body: { device_ids: [deviceId], play: false } });
+export const seek = (deviceId, ms) => api('/me/player/seek', { method: 'PUT', query: { position_ms: Math.round(ms), device_id: deviceId } });
 export const setRepeat = (deviceId, state) => api('/me/player/repeat', { method: 'PUT', query: { state, device_id: deviceId } });

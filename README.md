@@ -7,16 +7,17 @@ Runs as a static site on GitHub Pages. There is no backend and no build step.
 ## Features
 
 - Spotify login with Authorization Code + PKCE (no client secret); the Client ID is entered in the app and stored on the device only, so nothing Spotify-related is committed
-- Opens the default Top 2000 playlist automatically (`DEFAULT_PLAYLIST_ID` in `js/config.js`)
+- Opens the default Top 2000 playlist automatically (`DEFAULT_PLAYLIST_ID` in `js/config.js`, the 2026 edition playlist)
 - Playlist picker and track import with pagination (only playlists you own or collaborate on, per Spotify's Development Mode rules)
 - Random order without repeats; a skipped song counts as played; the session survives a page reload
+- Line icons (inline SVG) so they look the same on every device; the game screen always fits the visible screen without scrolling
 - Playback in the browser (Web Playback SDK) on laptop/desktop, or via Spotify Connect to the Spotify app on an iPad/phone or a speaker
 - Answer stays hidden until it is revealed: fixed page title, artwork only loaded on reveal, neutral media-session metadata
 - Release years come from the official NPO Radio 2 Top 2000 list (`data/top2000-2026.json`). Songs not on the list fall back to the Spotify album year and are marked "nakijken"
 - Metadata page (`beheer.html`) to review and correct years, with export to `songs.json` and CSV
 - Dutch interface in a disco-poster design (Barlow Condensed + DM Sans, CSS-only vinyl artwork): minimal text, big Next song / Pause / Reveal answer buttons, album sleeve slides out of the record on reveal, flash and sparks, Top 2000 position shown with the answer
 - 30-second timer while a song plays: follows pause, turns pink for the last 5 seconds, shows TIJD! at 0; setting *Muziek stopt bij 0* also pauses the music
-- Setting *Start na het intro*: starts each song about 12% in (30 s for a typical 4-minute song; min 15 s, max 60 s, always at least a minute of music left)
+- Setting *Start na het intro*: starts each song about 12% in (30 s for a typical 4-minute song; min 15 s, max 60 s, always at least a minute of music left). On Spotify Connect devices the app seeks again once the song plays, because the Spotify app sometimes ignores the start position
 - Sound at 0 (setting with preview): countdown ticks at 5 to 1 and a beep at 0 (default), game-show buzzer, gong, airhorn, record scratch or none; synthesised with Web Audio, no audio files
 - Disco-extra (setting): a small surprise for the party
 - Keyboard shortcuts: Space = pause, Right arrow = next song, Enter = reveal, F = fullscreen
@@ -61,7 +62,7 @@ Open `http://127.0.0.1:8080/` (use 127.0.0.1, not localhost; Spotify requires a 
 ## Playing
 
 - **Laptop:** choose *Deze browser* in settings (default). Connect the laptop to the speaker or TV.
-- **iPad:** the Web Playback SDK does not run on iOS. Open the Spotify app on the iPad, play something briefly, then pick the iPad in settings → *Afspelen op* → *Vernieuw*. Keep the Spotify app running in the background.
+- **iPad:** the Web Playback SDK does not run on iOS. Open the Spotify app on the iPad, play something briefly, then pick the iPad in settings → *Afspelen op* → *Vernieuw*. Keep the Spotify app running in the background. While the game screen is open the app checks every 25 seconds that the Spotify app is still reachable and keeps it as the active device; if iOS put it to sleep, a message with an *Open Spotify* button appears (the same button is in settings).
 
 ## Release years
 

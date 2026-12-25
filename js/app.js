@@ -222,3 +222,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 
 game.start();
+
+// Spotify Connect heartbeat (iPad): every 25 s on the game screen, check that the
+// Spotify app is still reachable; show a wake-up message with an Open Spotify button if not.
+setInterval(async () => {
+  if (document.hidden) return;
+  const st = game.getState();
+  if (!['ready', 'playing', 'revealed'].includes(st.name) || st.song?.special) return;
+  try {
+    const r = await player.checkDevice();
+    if (r === 'asleep') game.deviceAsleep();
+    else if (r === 'ok') game.deviceAwake();
+  } catch { /* offline or token refresh: next tick */ }
+}, 25000);

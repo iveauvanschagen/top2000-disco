@@ -57,6 +57,25 @@ function renderLoading(s) {
   $('loading-text').textContent = s.loadProgress || 'Even geduld';
 }
 
+// Shrinks a long answer title until title, artist, year and rank fit the stage (no scrolling).
+function fitAnswer(box) {
+  const stage = box.closest('.stage');
+  const title = box.querySelector('.answer-title');
+  if (!stage || !title) return;
+  title.style.removeProperty('font-size');
+  const limit = () => stage.getBoundingClientRect().bottom - 6;
+  const bottom = () => Math.max(...[...box.querySelectorAll('*')].map(e => e.getBoundingClientRect().bottom));
+  let size = parseFloat(getComputedStyle(title).fontSize);
+  for (let i = 0; i < 30 && size > 34 && bottom() > limit(); i++) {
+    size *= 0.92;
+    title.style.setProperty('font-size', `${size}px`, 'important');
+  }
+}
+window.addEventListener('resize', () => {
+  const box = document.getElementById('answer');
+  if (document.body.dataset.state === 'revealed' && box) fitAnswer(box);
+});
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -111,6 +130,7 @@ export function render(s) {
   if (s.notice) {
     $('notice').dataset.kind = s.notice.kind;
     $('notice-text').textContent = s.notice.text;
+    $('notice-action').hidden = s.notice.action !== 'spotify';
   }
   if (s.name === 'loading') renderLoading(s);
   if (screenId !== 'screen-game') return;
@@ -132,6 +152,7 @@ export function render(s) {
     document.body.classList.toggle('has-sleeve', s.name === 'revealed' && Boolean(s.song?.artwork));
     if (s.name === 'revealed' && s.song) {
       box.replaceChildren(...answer(s.song));
+      fitAnswer(box);
       void box.offsetWidth;
       box.classList.add('reveal-in');
     } else {
@@ -150,7 +171,7 @@ export function render(s) {
   $('next-label').textContent = s.name === 'exhausted' ? 'NIEUWE SESSIE' : 'VOLGENDE NUMMER';
   $('reveal-button').disabled = !(s.name === 'playing' && !s.busy);
   $('pause-button').disabled = !(active && !s.busy);
-  $('pause-symbol').textContent = s.playing ? '❚❚' : '▶';
+  $('pause-use').setAttribute('href', s.playing ? '#i-pause' : '#i-play');
   $('pause-button').setAttribute('aria-label', s.playing ? 'Pauze' : 'Verder');
 }
 

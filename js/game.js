@@ -29,12 +29,13 @@ export const getState = () => state;
 export function subscribe(fn) { subscribers.add(fn); fn(state); return () => subscribers.delete(fn); }
 function set(patch) { state = { ...state, ...patch }; subscribers.forEach(fn => fn(state)); }
 
-export function notify(text, kind = 'error') { set({ notice: { kind, text } }); }
+export function notify(text, kind = 'error', action = null) { set({ notice: { kind, text, action } }); }
 export function clearNotice() { set({ notice: null }); }
 
 const MESSAGES = {
   premium_required: 'Spotify Premium is nodig om af te spelen.',
-  device_unavailable: 'Het afspeelapparaat reageert niet. Open Spotify op je iPad of speaker, speel kort iets af en probeer opnieuw.',
+  device_unavailable: 'Spotify reageert niet, waarschijnlijk is de app in slaap gevallen. Open Spotify, speel kort iets af en kom terug.',
+  device_asleep: 'Spotify is in slaap gevallen. Maak hem even wakker voor het volgende nummer.',
   no_device: 'Kies eerst waar de muziek moet klinken (instellingen).',
   sdk_timeout: 'De Spotify-speler in deze browser start niet. Kies een ander apparaat in de instellingen.',
   sdk_load_failed: 'De Spotify-speler kon niet laden. Check je internet of kies een ander apparaat.',
@@ -57,7 +58,8 @@ function fail(err) {
     set({ name: 'not_connected', busy: false, notice: { kind: 'error', text: MESSAGES.session_expired } });
     return;
   }
-  set({ busy: false, notice: { kind: 'error', text: messageFor(err) } });
+  const code = err?.code || err?.message;
+  set({ busy: false, notice: { kind: 'error', text: messageFor(err), action: ['device_unavailable', 'device_asleep'].includes(code) ? 'spotify' : null } });
 }
 
 player.onPlayerEvent(e => {
@@ -232,4 +234,12 @@ export function saveClientId(value) {
 export function resetClientId() {
   logout();
   set({ name: 'unconfigured' });
+}
+
+// Called by the heartbeat in app.js.
+export function deviceAsleep() {
+  if (state.notice?.action !== 'spotify') notify(MESSAGES.device_asleep, 'error', 'spotify');
+}
+export function deviceAwake() {
+  if (state.notice?.text === MESSAGES.device_asleep) clearNotice();
 }
