@@ -7,9 +7,13 @@ import { load, save } from './storage.js';
 const SDK_URL = 'https://sdk.scdn.co/spotify-player.js';
 const NEUTRAL = { title: 'Top 2000 Disco', artist: 'Raad maar...', album: '' };
 
-export const isIOS = () =>
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// iPad/iPhone, also with "Desktopsite opvragen" (which pretends to be a Mac).
+export const isIOS = () => {
+  const ua = navigator.userAgent;
+  const mac = /Macintosh|MacIntel/.test(ua + navigator.platform);
+  return /iPad|iPhone|iPod|CriOS|FxiOS|EdgiOS/.test(ua) ||
+    (mac && (navigator.maxTouchPoints > 1 || 'ontouchend' in document || Boolean(window.webkit?.messageHandlers)));
+};
 
 export const sdkSupported = () => !isIOS() && 'MediaKeys' in window;
 
@@ -29,7 +33,8 @@ function emit(type, data = {}) { listeners.forEach(fn => fn({ type, ...data }));
 
 // Device preference: 'browser' or a Spotify Connect device id.
 export function getDevicePref() {
-  return load('device', sdkSupported() ? { id: 'browser', name: 'Deze browser' } : null);
+  const pref = load('device', sdkSupported() ? { id: 'browser', name: 'Deze browser' } : null);
+  return pref?.id === 'browser' && !sdkSupported() ? null : pref;   // e.g. saved on an iPad in desktop mode
 }
 export function setDevicePref(device) { save('device', device); }
 

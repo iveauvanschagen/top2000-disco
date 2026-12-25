@@ -10,6 +10,7 @@ Runs as a static site on GitHub Pages. There is no backend and no build step.
 - Opens the default Top 2000 playlist automatically (`DEFAULT_PLAYLIST_ID` in `js/config.js`, the 2026 edition playlist)
 - Playlist picker and track import with pagination (only playlists you own or collaborate on, per Spotify's Development Mode rules)
 - Random order without repeats; a skipped song counts as played; the session survives a page reload
+- Big-screen layout (1600 px and wider, e.g. a laptop on a TV via HDMI): logo, status line, sticker, record, buttons and the answer scale up so they are readable from the couch
 - Line icons (inline SVG) so they look the same on every device; the game screen always fits the visible screen without scrolling
 - Playback in the browser (Web Playback SDK) on laptop/desktop, or via Spotify Connect to the Spotify app on an iPad/phone or a speaker
 - Answer stays hidden until it is revealed: fixed page title, artwork only loaded on reveal, neutral media-session metadata
@@ -62,7 +63,7 @@ Open `http://127.0.0.1:8080/` (use 127.0.0.1, not localhost; Spotify requires a 
 ## Playing
 
 - **Laptop:** choose *Deze browser* in settings (default). Connect the laptop to the speaker or TV.
-- **iPad:** the Web Playback SDK does not run on iOS. Open the Spotify app on the iPad, play something briefly, then pick the iPad in settings → *Afspelen op* → *Vernieuw*. Keep the Spotify app running in the background. While the game screen is open the app checks every 25 seconds that the Spotify app is still reachable and keeps it as the active device; if iOS put it to sleep, a message with an *Open Spotify* button appears (the same button is in settings).
+- **iPad:** the Web Playback SDK does not run on iOS. The app also recognises an iPad in desktop mode and then does not offer *Deze browser*. Open the Spotify app on the iPad, play something briefly, then pick the iPad in settings → *Afspelen op* → *Vernieuw*. Keep the Spotify app running in the background. While the game screen is open the app checks every 25 seconds that the Spotify app is still reachable and keeps it as the active device; if iOS put it to sleep, a message with an *Open Spotify* button appears (the same button is in settings).
 
 ## Release years
 

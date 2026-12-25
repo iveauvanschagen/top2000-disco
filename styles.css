@@ -387,3 +387,38 @@ body:is([data-state="ready"],[data-state="playing"],[data-state="revealed"],[dat
 .game .stage{min-height:0;overflow:hidden}
 .game .console{flex-shrink:0}
 #notice-text{flex:1}
+
+/* 1.10.0: big screens (laptop on a TV) */
+.record-stamp{right:2.5%;width:clamp(115px,9vw,250px);box-shadow:0 0 0 clamp(6px,.45vw,12px) var(--bg)}
+.record-stamp b{font-size:clamp(29px,2.3vw,62px)}
+.record-stamp span{font-size:clamp(8px,.62vw,16px);letter-spacing:.12em}
+@media(max-width:1000px){.record-stamp{width:92px}.record-stamp b{font-size:24px}.record-stamp span{font-size:7px}}
+@media(max-width:680px){.record-stamp{width:78px}.record-stamp b{font-size:21px}.record-stamp span{font-size:5.5px}}
+@media(min-width:1600px){
+  .app{padding:1.4svh 2.6vw 1svh}
+  .header{padding-bottom:1.2svh}
+  .brand-top{font-size:clamp(24px,1.7vw,46px)}
+  .brand-star{font-size:clamp(20px,1.4vw,38px)}
+  .brand-bottom{font-size:clamp(8px,.55vw,14px);letter-spacing:.5em;margin-top:.5em}
+  .connection{font-size:clamp(13px,.9vw,22px);gap:.7em}
+  .connection i{width:.6em;height:.6em}
+  .settings-button{width:clamp(44px,2.9vw,72px);height:clamp(44px,2.9vw,72px)}
+  .settings-button{font-size:clamp(22px,1.35vw,34px)}
+  .settings-button .icon{width:1em;height:1em}
+  .hero-content h1{font-size:clamp(96px,12.5vw,330px)}
+  .record-scene{max-height:min(74svh,1050px)}
+  .scene-spark.spark-one{font-size:clamp(72px,4.5vw,130px)}
+  .scene-spark.spark-two{font-size:clamp(68px,4vw,120px)}
+  .playback-state{font-size:clamp(11px,.85vw,22px);gap:.9em}
+  .equalizer{height:clamp(20px,2vw,48px);gap:.25vw}
+  .equalizer i{width:clamp(3px,.22vw,6px)}
+  .button{min-height:clamp(84px,11svh,160px);font-size:clamp(28px,2.4vw,64px)}
+  .button-symbol{font-size:clamp(24px,2vw,52px)}
+  .button-pause{min-width:clamp(96px,9vw,200px)}
+  .timer span{font-size:clamp(64px,7vw,210px)}
+  .answer-title{font-size:clamp(80px,8.6vw,240px)!important}
+  .artist{font-size:clamp(32px,3.4vw,90px)}
+  .year{font-size:clamp(96px,10vw,270px)}
+  .rank{font-size:clamp(40px,4vw,104px)}
+  .footer{font-size:clamp(12px,.7vw,18px)}
+}
