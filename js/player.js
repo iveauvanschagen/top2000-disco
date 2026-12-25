@@ -210,6 +210,15 @@ export async function resume() {
   await sp.play(getDevicePref()?.id).catch(() => {});
 }
 
+export const isBrowserPlayback = () => getDevicePref()?.id === 'browser';
+
+// Exact position in the song, only for playback in this browser (used by the lyrics).
+export async function getPosition() {
+  if (!isBrowserPlayback() || !sdkPlayer) return null;
+  const st = await sdkPlayer.getCurrentState();
+  return st ? { position: st.position, playing: !st.paused } : null;
+}
+
 export async function replay() {
   if (currentUri) return playTrack(currentUri, currentStart);
 }

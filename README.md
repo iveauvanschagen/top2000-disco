@@ -21,7 +21,8 @@ Runs as a static site on GitHub Pages. There is no backend and no build step.
 - Setting *Start na het intro*: starts each song about 12% in (30 s for a typical 4-minute song; min 15 s, max 60 s, always at least a minute of music left). On Spotify Connect devices the app seeks again once the song plays, because the Spotify app sometimes ignores the start position
 - Sound at 0 (setting with preview): countdown ticks at 5 to 1 and a beep at 0 (default), game-show buzzer, gong, airhorn, record scratch or none; synthesised with Web Audio, no audio files
 - Disco-extra (setting): a small surprise for the party
-- Keyboard shortcuts: Space = pause, Right arrow = next song, Enter = reveal, F = fullscreen
+- Synced lyrics after the reveal (browser playback only): button *Songtekst tonen* or S; the current line lights up and scrolls along. Lyrics come from [LRCLIB](https://lrclib.net) while the song plays; without synced lyrics for a recording of the same length there is no button. Setting *Songtekst vertragen* (0 to 1.5 s) compensates for the delay of a Bluetooth speaker
+- Keyboard shortcuts: Space = pause, Right arrow = next song, Enter = reveal, S = lyrics, F = fullscreen
 - Next song is only available when nothing is playing (at the start, when paused, after the reveal or when the list is done)
 - Fullscreen button in the header; the screen stays awake during the game (Wake Lock)
 - Responsive (TV, laptop, tablet, phone)
@@ -94,6 +95,8 @@ js/shuffle.js         random order without repeats
 js/game.js            state machine
 js/timer.js           30-second countdown
 js/extra.js           Disco-extra
+js/lyrics.js          synced lyrics: LRCLIB lookup and parsing
+js/lyrics-view.js     lyrics on the reveal screen
 media/                media for Disco-extra
 js/sounds.js          timer sounds (Web Audio)
 js/ui.js, js/app.js   rendering and wiring
@@ -102,7 +105,7 @@ js/beheer.js          metadata page
 
 ## Tokens and privacy
 
-Tokens are stored in the browser's localStorage on the host device only. *Uitloggen* in settings removes them. Nothing is sent anywhere except to Spotify.
+Tokens are stored in the browser's localStorage on the host device only. *Uitloggen* in settings removes them. Apart from Spotify, the app only contacts LRCLIB (title, artist and length of the current song, to find the lyrics) and Google Fonts; the metadata page can also query MusicBrainz.
 
 ## Releases
 

@@ -1,12 +1,12 @@
 // Service worker: network first, cache only as offline fallback.
 // Bump VERSION with every release.
-const VERSION = '1.10.0';
+const VERSION = '1.11.0';
 const CACHE = `t2d-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'beheer.html', 'styles.css', 'manifest.webmanifest', 'icon.svg',
   'js/app.js', 'js/auth.js', 'js/beheer.js', 'js/config.js', 'js/game.js', 'js/player.js',
   'js/playlist.js', 'js/shuffle.js', 'js/songs.js', 'js/spotify-api.js', 'js/storage.js',
-  'js/extra.js', 'js/sounds.js', 'js/timer.js', 'js/ui.js', 'js/years.js', 'data/top2000-2026.json', 'data/songs.json'
+  'js/extra.js', 'js/lyrics.js', 'js/lyrics-view.js', 'js/sounds.js', 'js/timer.js', 'js/ui.js', 'js/years.js', 'data/top2000-2026.json', 'data/songs.json'
 ];
 
 // Cache files one by one: a single missing file must never block an update.

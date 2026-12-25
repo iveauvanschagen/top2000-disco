@@ -93,6 +93,7 @@
           <div class="copy">
             <div id="answer" class="hero-content" aria-live="polite" aria-atomic="true"></div>
           </div>
+          <div class="lyrics" id="lyrics" aria-label="Songtekst" hidden><div class="lyrics-lines" id="lyrics-lines"></div></div>
           <div class="record-scene" aria-hidden="true">
             <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
             <span class="scene-spark spark-one"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="scene-spark spark-two"><svg class="icon" aria-hidden="true"><use href="#i-sparkle-o"/></svg></span>
@@ -109,6 +110,7 @@
             <button class="button button-next" id="next-button"><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span><span id="next-label">VOLGENDE NUMMER</span></button>
             <button class="button button-pause" id="pause-button" aria-label="Pauze" disabled><span class="button-symbol" id="pause-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use id="pause-use" href="#i-pause"/></svg></span></button>
             <button class="button button-reveal" id="reveal-button" disabled><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span>ONTHUL ANTWOORD</span></button>
+            <button class="button button-reveal" id="lyrics-button" title="Songtekst (S)" hidden><span class="button-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span id="lyrics-button-label">SONGTEKST TONEN</span></button>
           </div>
         </section>
       </section>
@@ -157,6 +159,12 @@
       </div>
 
       <div class="settings-block">
+        <label for="lyrics-delay">Songtekst vertragen: <b id="lyrics-delay-value">0,0 s</b></label>
+        <input class="range" type="range" id="lyrics-delay" min="0" max="1500" step="100" value="0">
+        <p class="hint">Loopt de tekst voor op het geluid, bijvoorbeeld via een Bluetooth-box? Schuif dan naar rechts.</p>
+      </div>
+
+      <div class="settings-block">
         <label>Sessie</label>
         <p class="hint" id="settings-session"></p>
         <button type="button" class="chip" id="new-session">OPNIEUW SCHUDDEN</button>
@@ -169,7 +177,7 @@
         <span class="hint version">v<span id="settings-version"></span></span>
       </div>
       <div class="settings-block">
-        <p class="hint">Sneltoetsen: spatie = pauze, pijl rechts = volgende nummer, Enter = onthullen, F = volledig scherm.</p>
+        <p class="hint">Sneltoetsen: spatie = pauze, pijl rechts = volgende nummer, Enter = onthullen, S = songtekst, F = volledig scherm.</p>
       </div>
     </form>
   </dialog>

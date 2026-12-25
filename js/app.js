@@ -6,6 +6,7 @@ import { render, renderPlaylists, renderSettings } from './ui.js';
 import * as timer from './timer.js';
 import * as sounds from './sounds.js';
 import * as extra from './extra.js';
+import * as lyricsView from './lyrics-view.js';
 
 const $ = id => document.getElementById(id);
 let playlistFilter = '';
@@ -29,6 +30,8 @@ $('next-button').addEventListener('click', () => {
 });
 $('reveal-button').addEventListener('click', () => game.reveal());
 $('pause-button').addEventListener('click', () => game.togglePause());
+$('lyrics-button').addEventListener('click', () => lyricsView.toggle());
+game.subscribe(lyricsView.update);
 
 // Setup and connection
 $('connect-button').addEventListener('click', () => game.login());
@@ -134,6 +137,12 @@ $('extra-stage').addEventListener('click', e => { if (e.target.id === 'extra-sta
 extra.preload();
 $('intro-toggle').checked = game.isIntroSkip();
 $('intro-toggle').addEventListener('change', e => game.setIntroSkip(e.target.checked));
+const delayInput = $('lyrics-delay');
+const showDelay = () => { $('lyrics-delay-value').textContent = `${(delayInput.value / 1000).toFixed(1).replace('.', ',')} s`; };
+delayInput.max = lyricsView.MAX_DELAY;
+delayInput.value = lyricsView.getDelay();
+showDelay();
+delayInput.addEventListener('input', () => { lyricsView.setDelay(delayInput.value); showDelay(); });
 let timerRound = null;
 game.subscribe(s => {
   if (s.name !== 'playing') { timer.reset(); timerRound = null; timerEl.hidden = true; return; }
@@ -150,6 +159,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest?.('input, select, textarea')) return;
   const map = { ' ': 'pause-button', ArrowRight: 'next-button', Enter: 'reveal-button' };
   if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
+  if ((e.key === 's' || e.key === 'S') && !e.repeat) { e.preventDefault(); lyricsView.toggle(); return; }
   const id = map[e.key];
   if (!id || $('screen-game').hidden) return;
   e.preventDefault();

@@ -58,7 +58,7 @@ function renderLoading(s) {
 }
 
 // Shrinks a long answer title until title, artist, year and rank fit the stage (no scrolling).
-function fitAnswer(box) {
+export function fitAnswer(box) {
   const stage = box.closest('.stage');
   const title = box.querySelector('.answer-title');
   if (!stage || !title) return;
